@@ -1,0 +1,69 @@
+import random
+import string 
+
+
+all_chars = string.ascii_letters + string.digits + string.punctuation
+password=""
+fails=0
+
+print("generate a secure random password : choose (1)")
+print("create your own password : choose (2)")
+choice=int(input("What is your choice? (1/2): "))
+
+if choice==1:
+    length=int(input("Enter the length of the password (minimum 8 characters) : "))
+    if length>=8:
+        for i in range (length):
+            password += random.choice(all_chars)
+    else :
+        print("Too short")
+elif choice==2:
+    password =input("Enter your password: ")
+    
+    has_upper = False
+    has_lower = False
+    has_number = False
+    has_symbol = False
+
+    for ch in password:
+        if ch in string.ascii_uppercase:
+            has_upper = True
+
+        elif ch in string.ascii_lowercase:
+            has_lower = True
+
+        elif ch in string.digits:
+            has_number = True
+
+        elif ch in string.punctuation:
+            has_symbol = True
+    
+    if len(password) < 8:
+            fails += 1
+    
+    if not has_upper:
+            fails += 1
+    
+    if not has_lower:
+            fails += 1
+    
+    if not has_number:
+            fails += 1
+    
+    if not has_symbol:
+            fails += 1  
+            
+    if fails == 0:
+            print("Password is very strong")
+    elif fails==1:
+            print("Password is strong")
+    elif fails==2:
+            print("password is medium")
+    else :
+            print("password is weak")
+            
+else:
+    print("INVALID CHOICE")
+    
+    
+print(f"Generated password is : {password}")    
