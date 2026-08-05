@@ -1,0 +1,44 @@
+print("I'm thinking of a number between 1 and 100.")
+print("You have 6 attempts to guess it.")
+
+round_played=0
+score=0
+
+while True:
+    import random
+    random=random.randint(1,100)
+    round_played+=1
+    for i in range(6):
+        print(f"Attempts {i+1}/6 ")
+        guess=int(input("Enter your guess: "))
+        if guess==random:
+            print("Congratulation! You guessed the number")
+            guesses_remaning= 6-i-1
+            print("guess ramaning ",guesses_remaning)
+            Points_earned=6-i
+            score+=Points_earned
+            print("points earned ",Points_earned)
+            break
+        elif guess>random :
+            if guess-random<=10:
+                print("High")
+            else:
+                print("Too high")
+        elif guess<random:
+            if random-guess<=10:
+                print("Low")
+            else :
+                print("Too low")
+        if i==5:
+            print("End of the round! You lost")
+            print(f"The secret number is {random}")
+                
+    again=input("Do u want to play again? (y/n)")
+    if again=="n":
+        break
+            
+print("--------------------------------")
+            
+print(f"Total round played = {round_played}")      
+print(f"Total score = {score}")
+        
